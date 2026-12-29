@@ -11,8 +11,10 @@
 <title>CORE</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231c1c1e'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='white' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%230a84ff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="touch">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;600;700&display=swap">
 <style>
-:root{--bg:#F5F5F7;--card:rgba(255,255,255,.62);--line:rgba(0,0,0,.07);--tx:#1d1d1f;--mut:#6e6e73;--fill:rgba(118,118,128,.12);--ac:#007AFF;--sheet:#f2f2f7;--cell:#fff;--glow:.28;--sh:0 1px 2px rgba(0,0,0,.04),0 12px 32px -8px rgba(0,0,0,.12);--round:ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;color-scheme:light}
+:root{--bg:#F5F5F7;--card:rgba(255,255,255,.62);--line:rgba(0,0,0,.07);--tx:#1d1d1f;--mut:#6e6e73;--fill:rgba(118,118,128,.12);--ac:#007AFF;--sheet:#f2f2f7;--cell:#fff;--glow:.28;--sh:0 1px 2px rgba(0,0,0,.04),0 12px 32px -8px rgba(0,0,0,.12);--round:ui-rounded,"SF Pro Rounded",-apple-system,"Inter",sans-serif;color-scheme:light}
 [data-theme=dark]{--bg:#000;--card:rgba(28,28,30,.72);--line:rgba(255,255,255,.12);--tx:#f5f5f7;--mut:#98989d;--fill:rgba(118,118,128,.26);--ac:#0A84FF;--sheet:#1c1c1e;--cell:#2c2c2e;--glow:.34;--sh:0 20px 50px -20px #000;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:calc(36px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -54,7 +56,7 @@ main:has(.flash) .card:not(.flash){opacity:.4}
 .ember{--a:#ffb340;--b:#ff2d55}.atlas{--a:#64d2ff;--b:#0a5cff}.cal{--a:#ff7a70;--b:#e0102a}.hotel{--a:#6ee7c8;--b:#00917a}.rbx{--a:#8e8e93;--b:#1c1c1e}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:99px;padding:3px}
 .seg::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:99px;background:var(--cell);box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-.seg[data-on=calS]::before{transform:translateX(100%)}
+.seg[data-on=calP]::before{transform:translateX(100%)}
 .seg button{position:relative;background:none;padding:9px 6px}
 iframe{width:100%;height:500px;border:0;border-radius:16px;background:#fff}
 ul{list-style:none;padding:0}
@@ -96,8 +98,11 @@ header .ic{background:none;width:34px;height:34px}header .on-edit{background:var
 .card .app{width:46px;height:46px}.head p{font-size:13px}
 .month{margin:auto 0}.pre .month{display:none}
 #wd{color:#ff453a;font-weight:700}#dn{font:300 72px/1.05 var(--round)}#mn{margin-bottom:10px}
-#grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font:600 13px/29px var(--round)}
-#grid b{color:var(--mut);font-size:11px}#grid .today{background:#ff453a;color:#fff;border-radius:50%;width:29px;justify-self:center}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font:600 13px/32px var(--round)}
+#grid span{position:relative}#grid em{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
+#grid i{width:4px;height:4px;border-radius:50%;background:var(--ac)}#grid .today i{background:#fff}
+#calMsg{display:block;text-align:center;color:var(--mut);margin-top:8px;min-height:18px}
+#grid b{color:var(--mut);font-size:11px}#grid .today{background:#ff453a;color:#fff;border-radius:50%;width:32px;justify-self:center}
 #frameBox{flex:1;display:flex;flex-direction:column;min-height:360px}iframe{flex:1;height:100%;min-height:0}
 #notes{flex:1;min-height:96px}
 #spot{margin:14vh auto auto;padding:10px;width:min(560px,calc(100% - 24px));border-radius:22px;background:var(--card);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%)}
@@ -111,7 +116,7 @@ header{position:static;justify-content:flex-end;background:none;border:0;margin:
 .brand,.brand::before{background:linear-gradient(100deg,#0a84ff 5%,#bf5af2 38%,#ff375f 68%,#ff9f0a 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .brand{position:relative;isolation:isolate;font-size:clamp(112px,28vw,260px);font-weight:800;line-height:1;letter-spacing:-.045em;padding:0 .05em}
 .brand::before{content:"CORE";position:absolute;inset:0;z-index:-1;padding:0 .05em;filter:blur(44px);opacity:.55}
-#clock{font-size:36px;letter-spacing:-.02em;margin-top:8px}
+#clock{font:200 64px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI Light",sans-serif;letter-spacing:-.015em;margin-top:6px;font-variant-numeric:tabular-nums}
 @media(min-width:981px){
 main{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:"hero hero hero" "ember cal hotel" "atlas cal rbx" "quick quick quick" "vault vault vault"}
 #c-quick{grid-area:quick}#c-vault{grid-area:vault}
@@ -188,8 +193,8 @@ body.locked{overflow:hidden}body.locked .wrap,body.locked nav{visibility:hidden}
  <div class="foot"><span class="pill" id="atl"><i></i><span id="atlT"></span></span><button class="btn" id="atlasBtn" data-a="atlas">Avvia ATLAS</button></div>
 </section>
 <section class="card" id="c-cal"><div class="head"><span class="app cal"><svg><use href="#cal"/></svg></span><div><h2>Calendario Intelligente</h2><p id="calT"></p></div><button class="ic edit" data-a="edit:calP,calS" aria-label="Modifica link Calendario Intelligente"><svg><use href="#pen"/></svg></button></div>
- <div class="seg" id="seg"><button data-a="cal:calP">Privato (Vercel)</button><button data-a="cal:calS">Scuola</button></div>
- <div class="month"><div id="wd"></div><div id="dn"></div><p id="mn"></p><div id="grid"></div></div>
+ <div class="seg" id="seg"><button data-a="cal:calS">Scuola</button><button data-a="cal:calP">Privato (Vercel)</button></div>
+ <div class="month"><div id="wd"></div><div id="dn"></div><p id="mn"></p><div id="grid"></div><small id="calMsg"></small></div>
  <div id="frameBox" hidden><iframe id="frame" title="Anteprima calendario" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe><small>Se resta vuota, usa Schermo intero.</small></div>
  <div class="foot"><button class="btn" data-a="full">Schermo intero</button><button class="btn sec" data-a="prev" id="prev">Mostra anteprima</button></div>
 </section>
@@ -222,7 +227,7 @@ const DEF={theme:'auto',cal:'calS',ember:'https://plaza-admin-26.github.io/EMBER
 const LABELS={ember:'URL di EMBER',atlasApi:'Avvio ATLAS (indirizzo sul PC)',calP:'Calendario Privato (Vercel)',calS:'Calendario Scuola',roblox:'Pagina del gioco Roblox',server:'Server Ollama (URL Tailscale)'};
 const S={...DEF,sites:[]};
 let busy=false;
-const preview={calS:true,calP:false}; /* la Scuola mostra subito l'anteprima */
+const preview={calS:false,calP:false}; /* si parte dal mese con i pallini degli impegni */
 
 function merge(o){
   for(const k in DEF){
@@ -314,12 +319,13 @@ function render(){
   atlasPill();
   $('#seg').dataset.on=S.cal;$('#c-cal').dataset.cal=S.cal;
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==='cal:'+S.cal));
+  month(new Date());
   $('#calT').textContent=S[S.cal]?S[S.cal].replace(/^https?:\/\//,'').split('/')[0]:'Link da configurare';
   const show=preview[S.cal]&&safe(S[S.cal])&&!document.body.classList.contains('locked'),fr=$('#frame');
   $('#frameBox').hidden=!show;$('#c-cal').classList.toggle('pre',show);
   $('#prev').textContent=show?'Chiudi anteprima':'Mostra anteprima';
   const src=show?S[S.cal]:'about:blank';
-  if(fr.getAttribute('src')!==src){fr.setAttribute('src',src);if(show)fillFrame()}
+  if(!(src==='about:blank'&&bgLogin)&&fr.getAttribute('src')!==src){fr.setAttribute('src',src);if(show)fillFrame()}
   const ul=$('#sites');ul.innerHTML='';
   if(!S.sites.length)ul.innerHTML='<li class="mut">Nessun sito: aggiungi il primo.</li>';
   S.sites.forEach((s,i)=>{
@@ -434,8 +440,8 @@ function fillFrame(){
   clearInterval(fillTimer);
   let n=0,opened=false;
   fillTimer=setInterval(()=>{
-    if(++n>80||$('#frameBox').hidden)return clearInterval(fillTimer);
-    const found=vault.filter(v=>v.secret&&appKey(v.url)===appKey(S[S.cal]));
+    if(++n>80||($('#frameBox').hidden&&!bgLogin))return clearInterval(fillTimer);
+    const found=vault.filter(v=>v.secret&&appKey(v.url)===appKey(bgLogin?S.calS:S[S.cal]));
     const v=found.find(x=>x.user==='ADMIN')||found.find(x=>x.type==='code')||found[0];
     let d=null;try{d=$('#frame').contentDocument}catch(e){}
     if(!v||!d)return;
@@ -455,22 +461,22 @@ function fillFrame(){
 
 /* ---------- Azioni rapide: per aggiungerne una basta una riga ---------- */
 const QUICK=[
-  {name:'SpiderFoot',icon:'radar',color:'sfi',path:'/start-spiderfoot',cmd:'python3 sf.py -l 127.0.0.1:5001',ui:'https://pc-jj.tail6b5ac5.ts.net:5001'}
+  {name:'SpiderFoot',icon:'radar',color:'sfi',api:'https://pc-jj.tail6b5ac5.ts.net:8446',path:'/start-spiderfoot',cmd:'python3 sf.py -l 127.0.0.1:5001',ui:'https://pc-jj.tail6b5ac5.ts.net:5001'}
 ];
 async function runQuick(a,b){
   if(b.disabled)return;
   b.disabled=true;b.textContent='Avvio in corso...';
   try{
-    const r=await fetch(new URL(a.path,S.atlasApi),{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(90000)});
+    const r=await fetch(new URL(a.path,a.api||S.atlasApi),{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(90000)});
     if(r.status===404)throw new Error('Il server del PC non ha ancora il comando '+a.path+'.');
     if(!r.ok)throw new Error('Il PC ha risposto con errore '+r.status+'.');
     const d=await r.json().catch(()=>({}));
-    if(d.ready!==true)throw new Error('Il PC ha risposto, ma '+a.name+' non risulta pronto.');
+    if(d.ready!==true)throw new Error(d.error?a.name+': '+String(d.error).slice(0,300):'Il PC ha risposto, ma '+a.name+' non risulta pronto.');
     b.textContent=a.name+' avviato!';
     setTimeout(()=>b.textContent='Avvia',6000);
   }catch(e){
     b.textContent='Avvia';
-    toast(e.name==='TypeError'||e.name==='TimeoutError'?'Il PC non risponde, oppure il comando '+a.path+' non è ancora sul server.':e.message);
+    toast(e.name==='TypeError'||e.name==='TimeoutError'?'Il PC non risponde. Controlla che core_server.py sia aperto.':e.message);
   }
   b.disabled=false;
 }
@@ -490,6 +496,88 @@ function renderQuick(){
 }
 
 /* ---------- Cassaforte ---------- */
+
+/* ---------- Pallini degli impegni: CORE legge il Calendario Classe ---------- */
+/* Stesso dominio, quindi usa l'accesso già fatto nel calendario. Legge soltanto, non scrive nulla */
+const CAL_CONFIG={apiKey:'AIzaSyD5brw5l47-50BWPVSOAfBV1JWxopyn7ns',authDomain:'calendario-classe-138f1.firebaseapp.com',
+  projectId:'calendario-classe-138f1',appId:'1:116854096163:web:a3c93e6df3a3dd6c394c96'};
+const CAL_FB='https://www.gstatic.com/firebasejs/10.14.1/firebase-'; /* stessa versione del calendario */
+var marks={},bgLogin=false,calStarted=false,calUser,calError='',calSources=new Map(),calUnsubs=[],bgTried=false,bgTimer;
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function calMessage(){
+  const el=$('#calMsg');if(!el)return;
+  let t='';
+  if(S.cal==='calS'&&calStarted){
+    const m=dayKey(new Date()).slice(0,7);
+    if(calError)t=calError;
+    else if(bgLogin)t='Entro nel calendario…';
+    else if(calUser===null)t=bgTried?'Accesso non riuscito: apri il calendario a Schermo intero.':'Per i pallini entra una volta nel calendario.';
+    else if(calUser&&[...calSources.values()].some(x=>x.events)&&!Object.keys(marks).some(k=>k.startsWith(m)))t='Nessun impegno questo mese';
+  }
+  el.textContent=t;
+}
+function calRecount(){
+  marks={};
+  const from=new Date();from.setDate(1);
+  calSources.forEach(src=>{
+    (src.events||[]).forEach(e=>{
+      if(e.status==='pending'||!/^\d{4}-\d\d-\d\d$/.test(e.date))return;
+      const who=(src.students||{})[e.id]||[];
+      if(who.length&&src.role==='student'&&!who.includes(src.name))return; /* impegni di altri */
+      const [y,m,d]=e.date.split('-').map(Number),day=new Date(y,m-1,d),last=e.endDate>e.date?e.endDate:e.date;
+      for(let i=0;i<400&&dayKey(day)<=last;i++,day.setDate(day.getDate()+1))if(day>=from||dayKey(day)===dayKey(from))marks[dayKey(day)]=(marks[dayKey(day)]||0)+1;
+    });
+  });
+  month(new Date());
+}
+function calDrop(id){const x=calSources.get(id);if(x){x.off.forEach(f=>f());calSources.delete(id)}}
+function calSource(id,base,role,name){
+  const old=calSources.get(id);
+  if(old){old.role=role;old.name=name;return calRecount()}
+  const {F,db}=calCloud,src={role,name,off:[],students:{}};calSources.set(id,src);
+  const from=new Date();from.setDate(1);from.setDate(from.getDate()-62);
+  const fail=e=>{console.warn('Calendario:',e.code||e.message);calError='Non riesco a leggere gli impegni.';calDrop(id);calRecount()};
+  src.off.push(F.onSnapshot(F.query(F.collection(db,...base,'events'),F.where('date','>=',dayKey(from))),s=>{calError='';src.events=s.docs.map(d=>({...d.data(),id:d.id}));calRecount()},fail));
+  src.off.push(F.onSnapshot(F.collection(db,...base,'eventStudents'),s=>{src.students=Object.fromEntries(s.docs.map(d=>[d.id,d.data().names||[]]));calRecount()},()=>{}));
+}
+let calCloud;
+function calWatch(u){
+  calUnsubs.forEach(f=>f());calUnsubs=[];[...calSources.keys()].forEach(calDrop);
+  calUser=u||null;calError='';calRecount();
+  if(!u)return calBackground();
+  const {F,db}=calCloud;
+  calUnsubs.push(F.onSnapshot(F.doc(db,'users',u.uid),s=>{
+    if(!s.exists())return calDrop('main');
+    const d=s.data();calSource('main',[],d.role||'student',d.displayName||'');
+  },()=>{}));
+  calUnsubs.push(F.onSnapshot(F.collection(db,'users',u.uid,'memberships'),q=>{
+    const ok=q.docs.filter(d=>!d.data().blocked);
+    [...calSources.keys()].filter(k=>k!=='main'&&!ok.some(d=>d.id===k)).forEach(calDrop);
+    ok.forEach(d=>calSource(d.id,['calendars',d.id],d.data().role||'student',d.data().displayName||''));
+    calRecount();
+  },()=>{}));
+}
+/* Non ancora entrato in questo browser: entra di nascosto con il codice salvato in Cassaforte, una volta sola */
+function calBackground(){
+  if(bgTried||bgLogin||calUser!==null||!vault.some(v=>v.secret&&appKey(v.url)===appKey(S.calS))||!$('#frameBox').hidden)return calMessage();
+  bgTried=bgLogin=true;calMessage();
+  $('#frame').setAttribute('src',S.calS);
+  fillFrame();
+  bgTimer=setTimeout(calBackgroundEnd,25000);
+}
+function calBackgroundEnd(){
+  if(!bgLogin)return;
+  clearTimeout(bgTimer);bgLogin=false;render();
+}
+async function startMarks(){
+  if(calStarted)return;calStarted=true;
+  try{
+    const [{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(x=>import(CAL_FB+x+'.js')));
+    const app=initializeApp(CAL_CONFIG),auth=A.getAuth(app);
+    calCloud={F,db:F.getFirestore(app)};
+    A.onAuthStateChanged(auth,u=>{calWatch(u);if(u)setTimeout(calBackgroundEnd,6000)});
+  }catch(e){console.warn(e);calError='Impegni non disponibili senza connessione.';calMessage()}
+}
 let vault=[],vaultReady=false;
 const cleanVault=a=>(Array.isArray(a)?a:[]).filter(v=>v&&['id','name','url','user','secret'].every(k=>typeof v[k]==='string'));
 function renderVault(){
@@ -515,7 +603,7 @@ function renderVault(){
 function saveVault(){
   renderVault();
   cloud.F.setDoc(cloud.creds,{items:vault,seeded:true}).catch(syncFail);
-  if(!$('#frameBox').hidden)fillFrame();
+  if(!$('#frameBox').hidden)fillFrame();else{bgTried=false;calBackground()}
 }
 /* Solo la prima volta: prepara la voce dell'amministratore. Se la elimini non ricompare */
 function seedVault(){
@@ -631,6 +719,7 @@ function startSync(){
       if(!s.exists()&&s.metadata.fromCache)return;
       vault=cleanVault(s.data()&&s.data().items);vaultReady=true;renderVault();
       if(!s.metadata.fromCache&&!(s.data()&&s.data().seeded))seedVault();
+      calBackground();
     },syncFail)
   ];
 }
@@ -651,7 +740,7 @@ function onUser(u){
   if(u&&(u.email||'').toLowerCase()===OWNER){
     user=u;
     document.body.classList.remove('locked');$('#lock').hidden=true;$('#login').reset();
-    startSync();render();ping();
+    startSync();render();ping();startMarks();
   }else{user=null;showLogin(u?'Questo account non è autorizzato.':'')}
 }
 async function startCloud(){
@@ -737,7 +826,9 @@ function month(d){
   $('#wd').textContent=d.toLocaleDateString('it-IT',{weekday:'long'});
   $('#dn').textContent=d.getDate();
   $('#mn').textContent=d.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
-  $('#grid').innerHTML=[...'LMMGVSD'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off)+Array.from({length:n},(_,i)=>`<span class="${i+1===d.getDate()?'today':''}">${i+1}</span>`).join('');
+  $('#grid').innerHTML=[...'LMMGVSD'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off)+Array.from({length:n},(_,i)=>{const k=S.cal==='calS'?marks[dayKey(new Date(y,m,i+1))]||0:0;
+    return `<span class="${i+1===d.getDate()?'today':''}"${k?` title="${k===1?'1 impegno':k+' impegni'}"`:''}>${i+1}${k?'<em>'+'<i></i>'.repeat(Math.min(k,3))+'</em>':''}</span>`}).join('');
+  calMessage();
 }
 const dock=$('nav'),apps=[...dock.children];
 dock.addEventListener('pointermove',e=>{
