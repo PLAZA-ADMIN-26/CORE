@@ -203,7 +203,7 @@ body.locked{overflow:hidden}body.locked .wrap,body.locked nav{visibility:hidden}
  <button class="ic" data-a="spot" aria-label="Cerca"><svg><use href="#find"/></svg></button><button class="ic" id="fs" data-a="fs" hidden><svg><use href="#expand"/></svg></button><button class="ic" id="th" data-a="theme" aria-label="Cambia tema"><svg><use href="#auto"/></svg></button><button class="ic" id="mode" data-a="mode" aria-label="Modalità modifica"><svg><use href="#pen"/></svg></button><button class="ic" data-a="set" aria-label="Impostazioni"><svg><use href="#gear"/></svg></button>
 </div></header>
 <main>
-<div class="hero"><h1 class="brand">CORE</h1><div id="clock"></div><p><span id="hi"></span>, <span id="date"></span></p></div>
+<div class="hero"><h1 class="brand">CORE</h1><div id="clock"></div><p><span id="hi"></span> · <span id="date"></span></p></div>
 <section class="card" id="c-ember"><div class="head"><span class="app ember" aria-hidden="true"></span><div><h2>EMBER</h2><p>Studio AI Ibrido (Claude + Qwen 30B + DeepSeek)</p></div><button class="ic edit" data-a="edit:ember" aria-label="Modifica link EMBER"><svg><use href="#pen"/></svg></button></div>
  <div class="stage"><div class="orb"></div></div>
  <div class="foot"><span class="pill" id="eng"><i></i><span id="engT">Motore locale</span></span><button class="btn" data-a="open:ember">Apri EMBER</button></div>
@@ -897,7 +897,7 @@ dock.addEventListener('pointermove',e=>{
 dock.addEventListener('pointerleave',()=>apps.forEach(b=>b.style.removeProperty('--s')));
 function tick(){
   const d=new Date(),h=d.getHours();
-  $('#hi').textContent=h>=5&&h<12?'Buongiorno':h>=12&&h<18?'Buon pomeriggio':'Buonasera';
+  $('#hi').textContent=h>=5&&h<12?'Buongiorno, signore':h>=12&&h<18?'Buon pomeriggio, signore':'Buonasera, signore';
   $('#clock').textContent=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   if(d.toDateString()!==today){today=d.toDateString();month(d)}
   $('#date').textContent=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
